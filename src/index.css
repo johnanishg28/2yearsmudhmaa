@@ -44,6 +44,7 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 27%;
   opacity: 1;
 }
 
@@ -67,14 +68,21 @@ body {
 }
 
 @keyframes floatCard {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
 }
 
 .letter-content {
   font-size: 19px;
   line-height: 1.8;
-  text-shadow: 0 2px 4px rgba(0,0,0,0.9), 0 0 10px rgba(0,0,0,0.5);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 10px rgba(0, 0, 0, 0.5);
   font-weight: 400;
   letter-spacing: 0.5px;
 }
@@ -95,7 +103,7 @@ body {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   text-shadow: none;
-  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
 }
 
 .sign-off {
@@ -103,10 +111,8 @@ body {
   font-size: 2.4rem;
   margin-top: 3rem;
   text-align: right;
-  background: linear-gradient(135deg, #6ee7b7, #7dd3fc);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
+  color: var(--primary-green);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
 }
 
 .hearts-container {
@@ -139,12 +145,15 @@ body {
     transform: translateY(0) scale(0.5) rotate(0deg);
     opacity: 0;
   }
+
   15% {
     opacity: 0.6;
   }
+
   85% {
     opacity: 0.6;
   }
+
   100% {
     transform: translateY(-120vh) scale(1.5) rotate(360deg);
     opacity: 0;
@@ -155,18 +164,22 @@ body {
   #root {
     padding: 1rem;
   }
+
   .glass-card {
     padding: 1.5rem;
     border-radius: 16px;
   }
+
   .greeting {
     font-size: 2rem;
     margin-bottom: 1.5rem;
   }
+
   .sign-off {
     font-size: 1.8rem;
     margin-top: 2.5rem;
   }
+
   .letter-content {
     font-size: 16px;
     line-height: 1.6;
@@ -177,18 +190,22 @@ body {
   #root {
     padding: 0.75rem;
   }
+
   .glass-card {
     padding: 1.25rem;
     border-radius: 12px;
   }
+
   .greeting {
     font-size: 1.8rem;
     margin-bottom: 1rem;
   }
+
   .sign-off {
     font-size: 1.6rem;
     margin-top: 2rem;
   }
+
   .letter-content {
     font-size: 15px;
     line-height: 1.5;
