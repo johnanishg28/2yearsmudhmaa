@@ -1,0 +1,196 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Outfit:wght@300;400;500&display=swap');
+
+:root {
+  --primary-blue: #0ea5e9;
+  --primary-green: #10b981;
+  --glass-bg: rgba(0, 0, 0, 0.15);
+  --glass-border: rgba(255, 255, 255, 0.05);
+  --text-main: #f8fafc;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  color: var(--text-main);
+  background-color: #020617;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.background-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+
+.background-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 1;
+}
+
+.background-overlay {
+  display: none;
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid var(--glass-border);
+  box-shadow: none;
+  border-radius: 24px;
+  padding: 3rem 4rem;
+  max-width: 800px;
+  width: 100%;
+  z-index: 10;
+  position: relative;
+  animation: floatCard 8s ease-in-out infinite;
+}
+
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.letter-content {
+  font-size: 19px;
+  line-height: 1.8;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.9), 0 0 10px rgba(0,0,0,0.5);
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+.letter-content p {
+  margin-bottom: 1.5rem;
+}
+
+.letter-content p:last-child {
+  margin-bottom: 0;
+}
+
+.greeting {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2.8rem;
+  margin-bottom: 2rem;
+  background: linear-gradient(135deg, #7dd3fc, #6ee7b7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
+}
+
+.sign-off {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2.4rem;
+  margin-top: 3rem;
+  text-align: right;
+  background: linear-gradient(135deg, #6ee7b7, #7dd3fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
+}
+
+.hearts-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.heart {
+  position: absolute;
+  bottom: -100px;
+  opacity: 0;
+  animation: floatUp linear infinite;
+}
+
+.heart svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+  filter: drop-shadow(0 0 12px currentColor);
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(0.5) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.6;
+  }
+  85% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-120vh) scale(1.5) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  #root {
+    padding: 1rem;
+  }
+  .glass-card {
+    padding: 1.5rem;
+    border-radius: 16px;
+  }
+  .greeting {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+  }
+  .sign-off {
+    font-size: 1.8rem;
+    margin-top: 2.5rem;
+  }
+  .letter-content {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+}
+
+@media (max-width: 480px) {
+  #root {
+    padding: 0.75rem;
+  }
+  .glass-card {
+    padding: 1.25rem;
+    border-radius: 12px;
+  }
+  .greeting {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+  .sign-off {
+    font-size: 1.6rem;
+    margin-top: 2rem;
+  }
+  .letter-content {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+}
